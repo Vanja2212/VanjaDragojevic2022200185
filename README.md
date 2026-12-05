@@ -78,4 +78,4 @@ Release gradnja nikada ne koristi emulatore.
 | Pravila pristupa | nisu u projektu | `firebase/firestore.rules` pod kontrolom verzija |
 | Automatizacija | nema | GitHub Actions, Dependabot, Docker Compose |
 
-Više u [docs/ODBRANA.md](docs/ODBRANA.md).
+
