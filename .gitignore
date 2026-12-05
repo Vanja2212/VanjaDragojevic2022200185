@@ -1,0 +1,25 @@
+# Gradle / Android
+*.iml
+.gradle/
+/local.properties
+/.idea/
+.DS_Store
+build/
+/captures/
+.externalNativeBuild/
+.cxx/
+.kotlin/
+*.apk
+*.aab
+*.jks
+*.keystore
+
+# Firebase klijentska konfiguracija (ide u GitHub Secrets, vidi README)
+app/google-services.json
+
+# Node / Firebase emulatori
+node_modules/
+firebase-debug.log
+firestore-debug.log
+ui-debug.log
+firebase-export-*/

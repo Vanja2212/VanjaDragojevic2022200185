@@ -1,0 +1,39 @@
+rules_version = '2';
+
+// Pravila pristupa za aplikaciju (u originalnom projektu ih nije bilo u repozitorijumu).
+// Katalog (kategorije, sekcije, pesme) citaju samo prijavljeni korisnici.
+// Jedina dozvoljena izmena je uvecanje brojaca "count" na pesmi za tacno 1.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    match /category/{id} {
+      allow read: if signedIn();
+      allow write: if false;
+    }
+
+    match /sections/{id} {
+      allow read: if signedIn();
+      allow write: if false;
+    }
+
+    match /songs/{id} {
+      allow read: if signedIn();
+      allow create, delete: if false;
+
+      // FieldValue.increment(1): jedino se menja "count" i to za tacno +1
+      allow update: if signedIn()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['count'])
+        && request.resource.data.count is int
+        && request.resource.data.count == resource.data.get('count', 0) + 1;
+    }
+
+    // sve ostalo je zabranjeno
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

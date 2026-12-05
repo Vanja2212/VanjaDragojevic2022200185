@@ -1,0 +1,17 @@
+{
+  "name": "vanja-firebase-infra",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Testovi pravila pristupa i seed skripta za Firebase emulatore",
+  "scripts": {
+    "test": "node --test tests/",
+    "seed": "node seed/seed.mjs"
+  },
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "^4.0.1",
+    "firebase": "^11.0.0",
+    "firebase-admin": "^13.0.0"
+  },
+  "engines": { "node": ">=20" }
+}

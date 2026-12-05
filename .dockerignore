@@ -1,0 +1,8 @@
+.git
+.gradle
+.idea
+build
+app
+**/node_modules
+.github
+docs

@@ -1,0 +1,45 @@
+# Lokalna "infrastruktura" bez prave Firebase baze:
+#   docker compose up -d --wait emulators      -> Auth :9099, Firestore :8080, UI :4000
+#   docker compose run --rm seed               -> primer podataka + test@example.com / test1234
+#   docker compose run --rm rules-tests        -> testovi pravila pristupa (isto sto radi CI)
+services:
+  emulators:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.emulators
+    ports:
+      - "4000:4000"   # Emulator UI
+      - "8080:8080"   # Firestore
+      - "9099:9099"   # Auth
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8080"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+      start_period: 15s
+
+  seed:
+    profiles: ["tools"]
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.tools
+    command: ["npm", "run", "seed"]
+    environment:
+      GCLOUD_PROJECT: demo-vanja
+      FIRESTORE_EMULATOR_HOST: emulators:8080
+      FIREBASE_AUTH_EMULATOR_HOST: emulators:9099
+    depends_on:
+      emulators:
+        condition: service_healthy
+
+  rules-tests:
+    profiles: ["tools"]
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.tools
+    command: ["npm", "test"]
+    environment:
+      FIRESTORE_EMULATOR_HOST: emulators:8080
+    depends_on:
+      emulators:
+        condition: service_healthy
