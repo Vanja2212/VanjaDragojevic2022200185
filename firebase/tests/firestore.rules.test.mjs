@@ -60,8 +60,12 @@ describe('citanje', () => {
 describe('brojac slusanja (count)', () => {
   it('prijavljen korisnik moze da uveca count za 1 pomocu increment(1)', async () => {
     await assertSucceeds(updateDoc(doc(user(), 'songs/s1'), { count: increment(1) }));
-    const snap = await env.withSecurityRulesDisabled((ctx) => getDoc(doc(ctx.firestore(), 'songs/s1')));
-    if (snap.data().count !== 6) throw new Error(`ocekivano 6, dobijeno ${snap.data().count}`);
+        let count;
+        await env.withSecurityRulesDisabled(async (ctx) => {
+          const snap = await getDoc(doc(ctx.firestore(), 'songs/s1'));
+          count = snap.data().count;
+        });
+        if (count !== 6) throw new Error(`ocekivano 6, dobijeno ${count}`);
   });
 
   it('increment radi i kada polje count jos ne postoji', async () => {
