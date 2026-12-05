@@ -12,7 +12,7 @@ constraintlayout = "2.1.4"
 googleGmsGoogleServices = "4.4.3"
 firebaseFirestore = "26.0.0"
 firebaseAuth = "24.0.1"
-glide = "4.16.0"
+glide = "5.0.10"
 media3 = "1.8.0"
 
 [libraries]
