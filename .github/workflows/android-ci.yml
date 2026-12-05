@@ -27,7 +27,7 @@ jobs:
           distribution: temurin
           java-version: 17
 
-      - uses: gradle/actions/setup-gradle@v4
+      - uses: gradle/actions/setup-gradle@v6
 
       # Pravi google-services.json iz GitHub Secret-a GOOGLE_SERVICES_JSON.
       # Ako secret ne postoji (npr. fork), koristi se bezopasan lazni fajl, pa gradnja i testovi i dalje prolaze.
